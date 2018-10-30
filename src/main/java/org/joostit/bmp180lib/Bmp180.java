@@ -74,7 +74,7 @@ public class Bmp180 {
 
     private I2CBus bus;
     private I2CDevice bmp180;
-    private int mode = BMP180_STANDARD;
+    public int mode = BMP180_STANDARD;
 
     public Bmp180() throws I2CFactory.UnsupportedBusNumberException {
         this(BMP180_ADDRESS);
@@ -303,7 +303,8 @@ public class Bmp180 {
         // "Calculates the altitude in meters"
         double altitude = 0.0;
         float pressure = readPressure();
-        altitude = 44_330.0 * (1.0 - Math.pow(pressure / standardSeaLevelPressure, 0.1903));
+        // Calculates altitude in meter from pressure in pascal, using the standard atmospheric pressure in pascal
+        altitude = 44_330.0 * (1.0 - Math.pow(pressure / standardSeaLevelPressure, 0.190295));
         if (verbose)
             System.out.println("DBG: Altitude = " + altitude);
         return altitude;
