@@ -34,6 +34,12 @@
                             <classpathPrefix>lib/</classpathPrefix>
                             <mainClass>org.joostit.bmp180lib.Bmp180Tester</mainClass>
                         </manifest>
+
+                        <manifestEntries>
+                            <!-- Add the pi4j in runtime. -->
+                            <Class-Path>/opt/pi4j/lib/pi4j-core.jar</Class-Path>
+                        </manifestEntries>
+
                     </archive>
                 </configuration>
             </plugin>
