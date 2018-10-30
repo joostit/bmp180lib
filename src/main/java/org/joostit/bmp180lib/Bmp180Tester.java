@@ -21,16 +21,20 @@ public class Bmp180Tester {
 
 
         try {
+            System.out.println("");
             System.out.println("Reading Pressure: ");
-            sensor.readPressure();
+            float pressure = sensor.readPressure();
+            System.out.println("  " + pressure +  " Pa");
         } catch (Exception e) {
             System.out.print(e.getMessage());
             e.printStackTrace();
         }
 
         try {
+            System.out.println("");
             System.out.println("Reading Temperature: ");
-            sensor.readTemperature();
+            float temp = sensor.readTemperature();
+            System.out.println("  " + temp + " C");
         } catch (Exception e) {
             System.out.print(e.getMessage());
             e.printStackTrace();
